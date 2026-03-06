@@ -1,25 +1,34 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { Link } from 'react-router-dom'
 import CartItem from '../components/CartItem'
+import { CartContext } from '../context/CartContext'
 
 const Cart = () => {
-	// Example cart items
-	const cartItems = [
-		{ id: 1, name: 'Burger', price: 60 },
-		{ id: 2, name: 'Pizza', price: 65 }
-	]
-	const total = cartItems.reduce((sum, item) => sum + item.price, 0)
-	return (
-		<div className="cart-container">
-			<h1>Your Cart</h1>
-			<div>
-				{cartItems.map(item => (
-					<CartItem key={item.id} name={item.name} price={item.price} />
-				))}
-			</div>
-			<h2>Total: {total} AED</h2>
-			<button>Checkout</button>
-		</div>
-	)
+  const { cartItems, totalAmount } = useContext(CartContext)
+
+  return (
+    <div className="cart-container container">
+      <h1 className="page-title">Your Cart</h1>
+      {cartItems.length === 0 ? (
+        <div className="empty-cart">
+          <p>Your cart is empty.</p>
+          <Link to="/" className="btn">Browse Menu</Link>
+        </div>
+      ) : (
+        <>
+          <div className="cart-items">
+            {cartItems.map(item => (
+              <CartItem key={item.id} item={item} />
+            ))}
+          </div>
+          <div className="cart-summary">
+            <h2>Total: {totalAmount} AED</h2>
+            <Link to="/checkout" className="btn checkout-btn">Proceed to Checkout</Link>
+          </div>
+        </>
+      )}
+    </div>
+  )
 }
 
 export default Cart

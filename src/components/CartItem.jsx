@@ -1,11 +1,22 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { CartContext } from '../context/CartContext'
 
-const CartItem = ({ name, price }) => {
+const CartItem = ({ item }) => {
+  const { updateQuantity, removeFromCart } = useContext(CartContext)
+
   return (
     <div className="cart-item">
-      <span>{name}</span>
-      <span>{price} AED</span>
-      <button>Remove</button>
+      <img src={item.image} alt={item.name} className="cart-item-image" />
+      <div className="cart-item-details">
+        <h4>{item.name}</h4>
+        <p>{item.price} AED</p>
+      </div>
+      <div className="cart-item-actions">
+        <button className="qty-btn" onClick={() => updateQuantity(item.id, -1)}>-</button>
+        <span className="qty">{item.quantity}</span>
+        <button className="qty-btn" onClick={() => updateQuantity(item.id, 1)}>+</button>
+      </div>
+      <button className="remove-btn" onClick={() => removeFromCart(item.id)}>Remove</button>
     </div>
   )
 }

@@ -1,17 +1,17 @@
 import React from 'react'
 import FoodCard from '../components/FoodCard'
+import { foodData } from '../data/food'
 
 const Home = () => {
   return (
     <div className='container'>
-      <h1>Food Menu</h1>
+      <h1 className="page-title">Explore Our Menu</h1>
       <div className='grid'>
-        <FoodCard foodName={"Burger"} foodPrice={"60 AED"} foodLink={"https://png.pngtree.com/png-clipart/20241129/original/pngtree-delicious-meat-burger-image-png-image_17410912.png"}/>
-    <FoodCard foodName={"Pizza"} foodPrice={"65 AED"}/>
-
+        {foodData.map((food) => (
+          <FoodCard key={food.id} food={food} />
+        ))}
       </div>
     </div>
   )
 }
-
 export default Home
